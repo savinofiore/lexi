@@ -23,7 +23,6 @@ import {
 } from '../../jev/shared/router-policy.ts'
 
 // Claude Code side only: thresholds and questions live in shared/router-policy.ts, shared with Pi.
-const MODEL_ID: Record<string, string> = { sonnet: 'claude-sonnet-5-6', opus: 'claude-opus-5-6' }
 const DEBUG = { to: 'debug' } as const
 
 // The usage row reads this: the model and effort the router settled on, since the session's own are not the ones answering.
@@ -125,7 +124,8 @@ function startSessionPlan($: EngineInterface, answer: Answer, model: string, eff
   const moveModel = isMoveAllowed(tierRankOfModel(model), tierRank, answer.tierConfidence, isRisky(answer))
   const moveEffort = isMoveAllowed(effortRankOf(effort), effortRank, answer.effortConfidence, isRisky(answer))
   const plan: Plan = { fromModel: model, fromEffort: effort }
-  if (moveModel) plan.model = MODEL_ID[aliasOfRank(tierRank)] ?? aliasOfRank(tierRank)
+  // The bare alias, never a pinned id: Claude Code resolves it to the family's current model.
+  if (moveModel) plan.model = aliasOfRank(tierRank)
   if (moveEffort) plan.effort = EFFORTS[effortRank]
   const changes = [
     plan.model && `model ${shortModel(model)} → ${shortModel(plan.model)}`,

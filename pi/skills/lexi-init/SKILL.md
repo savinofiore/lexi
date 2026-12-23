@@ -166,10 +166,10 @@ Then ask:
    (mechanical work), `balanced` (ordinary engineering), `deep` (hard or
    high-stakes). Run `pi --list-models`, show the table, propose one model per
    tier, let the user confirm or change. Defaults if the user keeps them:
-   `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-opus-5-6` (`deep` is Opus at
-   a higher effort), resolved on the
+   `claude-sonnet`, `claude-opus`, `claude-opus` (`deep` is Opus at
+   a higher effort), resolved to the newest model of the family on the
    provider the session already runs on (a `claude-bridge` session stays on
-   the bridge). Propose the same: bare ids unless the user wants a tier on
+   the bridge). Propose the same: bare families unless the user wants a tier on
    another provider.
 
 Write, merging into existing files and never overwriting other keys:
@@ -178,7 +178,7 @@ Write, merging into existing files and never overwriting other keys:
   (omit `tiers` if the user kept the defaults; `provider/id` pins a tier to
   that provider, a bare id follows the session's provider). The `jev` key only holds
   settings: with `.lexi.json` present the router, compaction and review run either way.
-- `.pi/settings.json` → `compaction.modelOverrides`: for each tier model, set
+- `.pi/settings.json` → `compaction.modelOverrides`: for the model each tier resolves to, set
   `reserveTokens` to half its context window from the `pi --list-models` table,
   so compaction runs at ~50% and Jev prunes while the context is still cheap
   to rewrite:

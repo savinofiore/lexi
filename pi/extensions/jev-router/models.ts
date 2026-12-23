@@ -1,7 +1,7 @@
 export type ProviderModel = { provider: string; id: string }
 
-// `provider/id` is exact. A bare id stays on the session's provider and picks the newest model of its
-// family there, so the default `claude-opus-5-6` lands on claude-bridge/claude-opus-5 for a bridge
+// `provider/id` is exact. A bare id or family stays on the session's provider and picks the newest model
+// of the family there, so the default `claude-opus` lands on claude-bridge/claude-opus-5 for a bridge
 // session instead of the metered `anthropic` provider.
 export function resolveTarget<T extends ProviderModel>(models: T[], provider: string | undefined, target: string): T | undefined {
   if (target.includes('/')) {

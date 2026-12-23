@@ -48,11 +48,11 @@ Pi has no built-in code review, so there is nothing to replace: the skill is `/s
 `jev` object in `.lexi.json`. Any lexi project (one with `.lexi.json`) runs the extensions, with or without that object.
 
 ```json
-{ "jev": { "tiers": { "fast": "claude-sonnet-5-6", "balanced": "claude-opus-5-6", "deep": "claude-opus-5-6" } } }
+{ "jev": { "tiers": { "fast": "claude-sonnet", "balanced": "claude-opus", "deep": "claude-opus" } } }
 ```
 
-`tiers` is optional (those are the defaults). A bare id resolves on the provider the session already
-runs on, to the newest model of that family there (`claude-opus-5-6` → `claude-bridge/claude-opus-5` on a
+`tiers` is optional (those are the defaults). A bare id or family resolves on the provider the session already
+runs on, to the newest model of that family there (`claude-opus` → `claude-bridge/claude-opus-5` on a
 bridge session); `provider/id` pins a tier to that provider exactly. It also sets `compaction.modelOverrides[<model>].reserveTokens` in
 `.pi/settings.json` to half each model's context window, so compaction runs at ~50%.
 
@@ -66,7 +66,8 @@ forces `deep` with effort at least `xhigh`; `deep` alone runs at least `high`, e
 again.
 
 On Claude Code every subagent spawn (forks excepted) is classified on its own: `trivial → haiku`,
-`fast → sonnet`, `balanced → opus`, `deep → opus`. Opus 5.5 beats Fable 5.1 at every cost point, so `deep`
+`fast → sonnet`, `balanced → opus`, `deep → opus`. Sessions and subagents both get the alias, which Claude Code
+resolves to the newest model of the family. Opus 5.5 beats Fable 5.1 at every cost point, so `deep`
 is Opus at a higher effort. Haiku 5.5 takes read-only work and mechanical edits already spelled out (typo,
 rename, a described change) at 1/20 of Sonnet's price. A session is never put on haiku: it holds its model to
 the end, so `trivial` stays at `fast`. On Pi subagent models are pinned by the subagent extension and left alone.
