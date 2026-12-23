@@ -166,7 +166,7 @@ Then ask:
    (mechanical work), `balanced` (ordinary engineering), `deep` (hard or
    high-stakes). Run `pi --list-models`, show the table, propose one model per
    tier, let the user confirm or change. Defaults if the user keeps them:
-   `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-opus-5-5` (`deep` is Opus at
+   `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-opus-5-6` (`deep` is Opus at
    a higher effort), resolved on the
    provider the session already runs on (a `claude-bridge` session stays on
    the bridge). Propose the same: bare ids unless the user wants a tier on
@@ -184,7 +184,7 @@ Write, merging into existing files and never overwriting other keys:
   to rewrite:
 
   ```json
-  { "compaction": { "modelOverrides": { "anthropic/claude-opus-5-5": { "reserveTokens": 500000 } } } }
+  { "compaction": { "modelOverrides": { "anthropic/claude-opus-5-6": { "reserveTokens": 500000 } } } }
   ```
 
 Say that the project's own conventions can be added to the review later in

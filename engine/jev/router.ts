@@ -23,7 +23,7 @@ import {
 } from '../../jev/shared/router-policy.ts'
 
 // Claude Code side only: thresholds and questions live in shared/router-policy.ts, shared with Pi.
-const MODEL_ID: Record<string, string> = { sonnet: 'claude-sonnet-5-5', opus: 'claude-opus-5-5' }
+const MODEL_ID: Record<string, string> = { sonnet: 'claude-sonnet-5-6', opus: 'claude-opus-5-6' }
 const DEBUG = { to: 'debug' } as const
 
 // The usage row reads this: the model and effort the router settled on, since the session's own are not the ones answering.
