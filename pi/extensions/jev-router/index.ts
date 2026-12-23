@@ -23,13 +23,13 @@ import { resolveTarget } from './models.ts'
 
 // Thresholds, questions and decision live in jev/shared/router-policy.ts, shared with the Claude
 // Code hook: here lives only what is Pi's, which models exist and how to switch them mid-session.
-// `.lexi.json` → `jev.tiers` overrides any tier with a `provider/model-id` (exact) or a bare model id,
+// `.lexi.json` → `jev.tiers` overrides any tier with a `provider/model-id` (exact) or a bare model id or family,
 // which stays on the session's provider: the defaults must never move a claude-bridge session onto
 // the metered `anthropic` provider.
 const DEFAULT_TIERS: Record<SessionTier, string> = {
-  fast: 'claude-sonnet-5-5',
-  balanced: 'claude-opus-5-5',
-  deep: 'claude-opus-5-5',
+  fast: 'claude-sonnet',
+  balanced: 'claude-opus',
+  deep: 'claude-opus',
 }
 
 let sessionAnswer: Answer | undefined

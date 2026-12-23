@@ -53,7 +53,7 @@ describe('jev-router', () => {
     await drain($.turn.step(step(1)))
     await drain($.turn.step(step(2)))
     expect(seen.jevCalls).toBe(1)
-    expect(seen.steps).toEqual([0, 1, 2].map(() => ({ model: 'claude-sonnet-5-5', effort: 'medium' })))
+    expect(seen.steps).toEqual([0, 1, 2].map(() => ({ model: 'sonnet', effort: 'medium' })))
     expect(seen.logs).toContain('[jev-router] session: sonnet · effort medium')
     expect(seen.logs).toContain("[jev-router] reusing the first prompt's choice")
   })
@@ -62,14 +62,14 @@ describe('jev-router', () => {
     const { seen } = setupWorld(on, true, () => jevReply('trivial', 0.2))
     await $.prompt.submit(prompt('read the README'))
     await drain($.turn.step(step(0)))
-    expect(seen.steps).toEqual([{ model: 'claude-sonnet-5-5', effort: 'medium' }])
+    expect(seen.steps).toEqual([{ model: 'sonnet', effort: 'medium' }])
   })
 
   test('fast keeps an effort above the medium floor', async ($, on) => {
     const { seen } = setupWorld(on, true, () => jevReply('fast', 2.1))
     await $.prompt.submit(prompt('apply the described change to the parser'))
     await drain($.turn.step(step(0)))
-    expect(seen.steps).toEqual([{ model: 'claude-sonnet-5-5', effort: 'high' }])
+    expect(seen.steps).toEqual([{ model: 'sonnet', effort: 'high' }])
   })
 
   test('leaves subagent steps alone', async ($, on) => {
@@ -89,7 +89,7 @@ describe('jev-router', () => {
     await $.prompt.submit(prompt('second'))
     await drain($.turn.step(step(1)))
     expect(seen.jevCalls).toBe(2)
-    expect(seen.steps[1]).toEqual({ model: 'claude-opus-5-5', effort: 'xhigh' })
+    expect(seen.steps[1]).toEqual({ model: 'opus', effort: 'xhigh' })
   })
 
   test('without a key never calls Jev and changes nothing', async ($, on) => {
@@ -123,13 +123,13 @@ describe('jev-router', () => {
     const { seen } = setupWorld(on, true, () => jevReply('deep', 0.2))
     await $.prompt.submit(prompt('design the cache invalidation'))
     await drain($.turn.step(step(0)))
-    expect(seen.steps[0]).toEqual({ model: 'claude-opus-5-5', effort: 'high' })
+    expect(seen.steps[0]).toEqual({ model: 'opus', effort: 'high' })
   })
 
   test('risk forces opus at xhigh effort', async ($, on) => {
     const { seen } = setupWorld(on, true, () => jevReply('fast', 0.1, 0.9))
     await $.prompt.submit(prompt('run the migration on prod'))
     await drain($.turn.step(step(0)))
-    expect(seen.steps[0]).toEqual({ model: 'claude-opus-5-5', effort: 'xhigh' })
+    expect(seen.steps[0]).toEqual({ model: 'opus', effort: 'xhigh' })
   })
 })

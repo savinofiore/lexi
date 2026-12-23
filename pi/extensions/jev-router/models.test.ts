@@ -21,6 +21,7 @@ test('familyOf strips the version', () => {
 
 test('bare id stays on the current provider, newest of the family', () => {
   assert.deepEqual(resolveTarget(registry, 'claude-bridge', 'claude-opus-5-5'), { provider: 'claude-bridge', id: 'claude-opus-5' })
+  assert.deepEqual(resolveTarget(registry, 'claude-bridge', 'claude-sonnet'), { provider: 'claude-bridge', id: 'claude-sonnet-5' })
   assert.deepEqual(resolveTarget(registry, 'claude-bridge', 'claude-sonnet-5'), { provider: 'claude-bridge', id: 'claude-sonnet-5' })
   assert.equal(resolveTarget(registry, 'claude-bridge', 'claude-fable-5-1'), undefined)
 })

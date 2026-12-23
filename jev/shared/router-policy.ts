@@ -11,7 +11,7 @@ export const TIERS = ['trivial', 'fast', 'balanced', 'deep'] as const
 // Opus 5.5 beats Fable 5.1 at every cost point, so `deep` is Opus at a higher effort.
 export const TIER_ALIAS: Record<Tier, string> = { trivial: 'haiku', fast: 'sonnet', balanced: 'opus', deep: 'opus' }
 export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'] as const
-export const MIN_EFFORT = 1 // medium: Sonnet 5.5's start for agentic coding; at low it can call a change done unchecked
+export const MIN_EFFORT = 1 // medium: the start for Sonnet 5.6 and Opus 5.6; lower levels check their work less
 export const DEEP_EFFORT = 2 // high
 export const RISKY_EFFORT = 3 // xhigh: max scores lower and costs more on Opus 5.5
 
